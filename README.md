@@ -1,163 +1,106 @@
-# commerce-research
+# Commerce Research
 
-This repository is a pack of commercial analysis skills designed for Codex and Claude Code. Every skill follows one rule: research must be narrow and fact-based.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Skills](https://img.shields.io/badge/skills-4-brightgreen.svg)](#skills)
+[![GitHub stars](https://img.shields.io/github/stars/xolarvill/commerce-research?style=flat)](https://github.com/xolarvill/commerce-research/stargazers)
+[![Works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%2B%20Codex-6b7280.svg)](#install)
 
-- Keep claims proportional to publicly visible evidence.
-- Distinguish evidence collection from business judgment.
-- When a request is too broad, ask one clarification at a time, then proceed.
+Public-evidence research skills for finding and validating product opportunities.
 
-## Clarification Policy
+Commerce Research is a set of four skills for Claude Code and Codex. It turns scattered public signals — reviews, marketplaces, competitor pages, communities — into evidence-backed answers about what to sell, to whom, and whether an idea holds up.
 
-When a request is too broad, skills ask one focused question with small options.
-This is not a full planning mode: clarify only what materially changes research
-or commercial judgment, then proceed with stated assumptions.
+No dashboards and no scraped-data dumps. Every skill produces a Markdown report that keeps evidence collection separate from business judgment.
 
-## Installation
+## What makes it different
 
-### Add as a plugin by marketplace
+- Claims stay proportional to what is publicly visible.
+- Evidence is collected first; commercial judgment comes after.
+- Unclear stays unclear. Each claim gets an explicit confidence level.
 
-Import it into Codex:
+## The workflow
 
-```bash
-codex plugin marketplace add xolarvill/commerce-research --ref main
-codex plugin add commerce-research@commerce-research
-```
+Use the skills as a chain when hunting for a product:
 
-Start a new Codex thread after installing so the plugin skills are loaded.
+1. **Find the pain** — [`find-bad-review`](#find-bad-review) surfaces what customers already hate.
+2. **Check the field** — [`analyze-competitor`](#analyze-competitor) shows who sells it and how they position.
+3. **Know the buyer** — [`portray-audience`](#portray-audience) maps who buys, why, and what stops them.
+4. **Test the candidate** — [`verify-idea`](#verify-idea) pressure-tests the final idea claim by claim.
 
-Import it into Claude Code:
+Each skill also works on its own.
+
+## Install
+
+**Claude Code**
 
 ```bash
 claude plugin marketplace add xolarvill/commerce-research
 claude plugin install commerce-research@commerce-research
 ```
 
-Start a new Claude Code session after installing so the plugin skills are loaded. Skills will be namespaced under the plugin name (e.g., `/commerce-research:find-bad-review`).
-
-### Add as skills by NPX
-
-Install to Codex:
+**Codex**
 
 ```bash
-npx skills add xolarvill/commerce-research -a codex -g -y
+codex plugin marketplace add xolarvill/commerce-research --ref main
+codex plugin add commerce-research@commerce-research
 ```
 
-Install to Codex and Claude Code:
+Start a new session afterward so the skills load. In Claude Code they are available as `/commerce-research:<skill>`; in Codex as `$<skill>`.
+
+Prefer plain skill files over a plugin?
 
 ```bash
-npx skills add xolarvill/commerce-research  -a codex -a claude-code -g -y
+npx skills add xolarvill/commerce-research -a claude-code -a codex -g -y
 ```
-
-## Updating
-
-When this repository adds new skills or updates existing ones, bring your local installation up to date:
-
-```bash
-# Update all installed skills to latest versions
-npx skills update -g -y
-
-# If new skills were added to the pack, re-run add to pick them up
-npx skills add xolarvill/commerce-research -a codex -g -y
-```
-
-`skills update` refreshes skills you already have. Re-running `skills add` picks up new skills that weren't in the pack when you first installed.
-
-The plugin manifest and `npx skills` installer do not conflict: both consume the
-same skill files without requiring duplicated copies.
-
-Codex and Claude Code plugin updates use their respective plugin update
-paths, not `npx skills update`. For local plugin development, update this
-repository, reinstall the plugin, then start a new session so the platform
-loads the new plugin metadata and skill contents.
 
 ## Skills
 
-## Product Opportunity Workflow
+### find-bad-review
 
-For product-finding requests, do not treat `verify-idea` as the only step.
-Use `find-bad-review` to surface pain and failure patterns, then use
-`analyze-competitor` and `portray-audience` for market facts and buyer fit.
-Finish with `verify-idea` on the final candidate using the full report contract.
-
-### `find-bad-review`
-
-Research representative public negative reviews for a product across channels such as Amazon, Walmart, Reddit, TikTok, forums, and brand or retailer sites.
-
-Best for:
-
-- voice-of-customer complaint mining
-- product weakness research
-- objection discovery before merchandising or creative work
-
-Use:
+Research representative public complaints about a product across Amazon, Walmart, Reddit, TikTok, forums, and brand or retailer sites — then turn them into product-weakness and objection themes.
 
 ```text
-$find-bad-review Analyze the public bad reviews for a dog leash across Amazon, Walmart, Reddit, TikTok, forums, and brand sites.
+Analyze the public bad reviews for a dog leash across Amazon, Walmart, Reddit, TikTok, forums, and brand sites.
 ```
 
-### `analyze-competitor`
+### analyze-competitor
 
-Compare a target product or brand against public competitors using structured evidence from websites, marketplaces, reviews, social proof, and visible positioning.
-
-Best for:
-
-- competitor teardown
-- offer and positioning comparison
-- product-page and assortment comparison
-- public market framing before launch or iteration
-
-Use:
+Compare a product or brand with public competitors on price ladder, claims, review proof, assortment, and visible positioning.
 
 ```text
-$analyze-competitor Compare our dog leash offer against Ruffwear, Max and Neo, and TUG. Focus on price ladder, product claims, review proof, and likely conversion differences.
+Compare our dog leash offer against Ruffwear, Max and Neo, and TUG. Focus on price ladder, product claims, review proof, and likely conversion differences.
 ```
 
-### `portray-audience`
+### portray-audience
 
-Portray the likely target audience for a product or brand using public evidence from official pages, reviews, communities, and social surfaces.
-
-Best for:
-
-- audience-cluster analysis
-- buyer motivation and objection mapping
-- target-customer portrayal grounded in public signals
-- identifying who the brand seems to attract, miss, or repel
-
-Use:
+Infer the audience a product or brand actually attracts: buyer clusters, motivations, objections, and where the fit breaks down.
 
 ```text
-$portray-audience Analyze this dog leash brand and portray the likely audience clusters, buying motivations, objections, and which audience seems strongest or weakest.
+Analyze this dog leash brand and portray the likely audience clusters, buying motivations, objections, and which audience seems strongest or weakest.
 ```
 
-### `verify-idea`
+### verify-idea
 
-Verify a commercial idea using current public internet evidence, a claim ledger, and a disciplined verdict instead of a generic opinion.
-
-Best for:
-
-- fact-checking startup or product ideas
-- pressure-testing market-entry theses
-- checking demand, channel, competition, unit-economics, content, operational, and brand assumptions
-- identifying what is supported versus still unclear
-
-Use:
+Test a commercial idea claim by claim against current public evidence, with a supported, contradicted, or unclear verdict for each.
 
 ```text
-$verify-idea Verify the idea of launching a premium retractable dog leash brand on TikTok Shop in the US. Focus on demand, channel fit, competition, CAC/LTV, content fit, logistics, compliance, after-sales drag, source confidence, and brand potential.
+Verify the idea of launching a premium retractable dog leash brand on TikTok Shop in the US. Focus on demand, channel fit, competition, CAC/LTV, content fit, logistics, compliance, after-sales drag, source confidence, and brand potential.
 ```
 
-## Best Practice
+## Example reports
 
-These skills output Markdown reports. An [Obsidian](https://obsidian.md/download) vault is recommended as a research workspace — Markdown-native and link-friendly.
+- [Bad review report](examples/dog-leash-report.md)
+- [Competitor report](examples/dog-leash-competitor-report.md)
+- [Audience portrait](examples/dog-leash-audience-report.md)
+- [Idea verification](examples/premium-retractable-leash-idea-report.md)
 
-Create a blank folder, open Claude Code inside it, then prompt:
+## Works well with Obsidian
+
+Reports are Markdown, so research accumulates naturally as linked notes. Open a Claude Code session in an [Obsidian](https://obsidian.md/download) vault and start with:
+
 ```plain
-/init This is a knowledge vault for Obsidian. I'm trying to research [xxx]. My goal is [xxx]. All research should be written in Markdown. Use obsidian-cli to manage notes. All research follows skills from `github.com/xolarvill/commerce-research`, which are already installed.
+/init This is a knowledge vault for Obsidian. I'm researching [topic]. My goal is [goal]. Write all research as Markdown notes, use obsidian-cli to manage them, and follow the skills from github.com/xolarvill/commerce-research.
 ```
 
-## Examples
+## License
 
-- [Representative bad review report](examples/dog-leash-report.md)
-- [Representative competitor report](examples/dog-leash-competitor-report.md)
-- [Representative audience portrait report](examples/dog-leash-audience-report.md)
-- [Representative idea verification report](examples/premium-retractable-leash-idea-report.md)
+MIT
