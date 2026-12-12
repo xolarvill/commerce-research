@@ -1,13 +1,13 @@
 {
-  "name": "internet-business-skills",
+  "name": "commerce-research",
   "version": "0.1.0",
-  "description": "Evidence-based research workflows for internet business decisions.",
+  "description": "Evidence-based research workflows for product and commerce decisions.",
   "author": {
     "name": "xolarvill",
     "url": "https://github.com/xolarvill"
   },
-  "homepage": "https://github.com/xolarvill/internet-business-skills",
-  "repository": "https://github.com/xolarvill/internet-business-skills",
+  "homepage": "https://github.com/xolarvill/commerce-research",
+  "repository": "https://github.com/xolarvill/commerce-research",
   "license": "MIT",
   "keywords": [
     "business-research",

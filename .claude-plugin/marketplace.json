@@ -1,20 +1,20 @@
 {
-  "name": "internet-business-skills",
+  "name": "commerce-research",
   "owner": {
     "name": "xolarvill"
   },
-  "description": "Public-evidence research workflows for internet business decisions",
+  "description": "Public-evidence research workflows for product and commerce decisions",
   "plugins": [
     {
-      "name": "internet-business-skills",
+      "name": "commerce-research",
       "description": "Mine bad reviews, compare competitors, portray likely audiences, and verify commercial ideas with public evidence.",
       "version": "0.1.0",
       "author": {
         "name": "xolarvill",
         "url": "https://github.com/xolarvill"
       },
-      "homepage": "https://github.com/xolarvill/internet-business-skills",
-      "repository": "https://github.com/xolarvill/internet-business-skills",
+      "homepage": "https://github.com/xolarvill/commerce-research",
+      "repository": "https://github.com/xolarvill/commerce-research",
       "license": "MIT",
       "keywords": [
         "business-research",
@@ -25,7 +25,7 @@
       "category": "Productivity",
       "source": {
         "source": "github",
-        "repo": "xolarvill/internet-business-skills"
+        "repo": "xolarvill/commerce-research"
       }
     }
   ]

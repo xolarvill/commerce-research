@@ -1,14 +1,14 @@
 {
-  "name": "internet-business-skills",
+  "name": "commerce-research",
   "interface": {
-    "displayName": "Internet Business Skills"
+    "displayName": "Commerce Research"
   },
   "plugins": [
     {
-      "name": "internet-business-skills",
+      "name": "commerce-research",
       "interface": {
-        "displayName": "Internet Business Skills",
-        "shortDescription": "Public-evidence research workflows for internet business decisions",
+        "displayName": "Commerce Research",
+        "shortDescription": "Public-evidence research workflows for product and commerce decisions",
         "longDescription": "Mine bad reviews, compare competitors, portray likely audiences, and verify commercial ideas with public evidence.",
         "developerName": "xolarvill",
         "category": "Productivity",
@@ -16,7 +16,7 @@
           "Research",
           "Write"
         ],
-        "websiteURL": "https://github.com/xolarvill/internet-business-skills",
+        "websiteURL": "https://github.com/xolarvill/commerce-research",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png",
         "brandColor": "#111827"

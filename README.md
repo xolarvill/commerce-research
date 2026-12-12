@@ -1,4 +1,4 @@
-# internet-business-skills
+# commerce-research
 
 This repository is a pack of commercial analysis skills designed for Codex and Claude Code. Every skill follows one rule: research must be narrow and fact-based.
 
@@ -19,8 +19,8 @@ or commercial judgment, then proceed with stated assumptions.
 Import it into Codex:
 
 ```bash
-codex plugin marketplace add xolarvill/internet-business-skills --ref main
-codex plugin add internet-business-skills@internet-business-skills
+codex plugin marketplace add xolarvill/commerce-research --ref main
+codex plugin add commerce-research@commerce-research
 ```
 
 Start a new Codex thread after installing so the plugin skills are loaded.
@@ -28,24 +28,24 @@ Start a new Codex thread after installing so the plugin skills are loaded.
 Import it into Claude Code:
 
 ```bash
-claude plugin marketplace add xolarvill/internet-business-skills
-claude plugin install internet-business-skills@internet-business-skills
+claude plugin marketplace add xolarvill/commerce-research
+claude plugin install commerce-research@commerce-research
 ```
 
-Start a new Claude Code session after installing so the plugin skills are loaded. Skills will be namespaced under the plugin name (e.g., `/internet-business-skills:find-bad-review`).
+Start a new Claude Code session after installing so the plugin skills are loaded. Skills will be namespaced under the plugin name (e.g., `/commerce-research:find-bad-review`).
 
 ### Add as skills by NPX
 
 Install to Codex:
 
 ```bash
-npx skills add xolarvill/internet-business-skills -a codex -g -y
+npx skills add xolarvill/commerce-research -a codex -g -y
 ```
 
 Install to Codex and Claude Code:
 
 ```bash
-npx skills add xolarvill/internet-business-skills  -a codex -a claude-code -g -y
+npx skills add xolarvill/commerce-research  -a codex -a claude-code -g -y
 ```
 
 ## Updating
@@ -57,7 +57,7 @@ When this repository adds new skills or updates existing ones, bring your local 
 npx skills update -g -y
 
 # If new skills were added to the pack, re-run add to pick them up
-npx skills add xolarvill/internet-business-skills -a codex -g -y
+npx skills add xolarvill/commerce-research -a codex -g -y
 ```
 
 `skills update` refreshes skills you already have. Re-running `skills add` picks up new skills that weren't in the pack when you first installed.
@@ -152,7 +152,7 @@ These skills output Markdown reports. An [Obsidian](https://obsidian.md/download
 
 Create a blank folder, open Claude Code inside it, then prompt:
 ```plain
-/init This is a knowledge vault for Obsidian. I'm trying to research [xxx]. My goal is [xxx]. All research should be written in Markdown. Use obsidian-cli to manage notes. All research follows skills from `github.com/xolarvill/internet-business-skills`, which are already installed.
+/init This is a knowledge vault for Obsidian. I'm trying to research [xxx]. My goal is [xxx]. All research should be written in Markdown. Use obsidian-cli to manage notes. All research follows skills from `github.com/xolarvill/commerce-research`, which are already installed.
 ```
 
 ## Examples

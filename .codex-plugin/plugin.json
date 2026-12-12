@@ -1,13 +1,13 @@
 {
-  "name": "internet-business-skills",
+  "name": "commerce-research",
   "version": "0.1.0",
-  "description": "Evidence-based research workflows for internet business decisions.",
+  "description": "Evidence-based research workflows for product and commerce decisions.",
   "author": {
     "name": "xolarvill",
     "url": "https://github.com/xolarvill"
   },
-  "homepage": "https://github.com/xolarvill/internet-business-skills",
-  "repository": "https://github.com/xolarvill/internet-business-skills",
+  "homepage": "https://github.com/xolarvill/commerce-research",
+  "repository": "https://github.com/xolarvill/commerce-research",
   "license": "MIT",
   "keywords": [
     "business-research",
@@ -18,16 +18,16 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Internet Business Research",
-    "shortDescription": "Public-evidence research workflows for internet business decisions.",
-    "longDescription": "A compact Codex skill pack for ecommerce and internet business research: mine bad reviews, compare competitors, portray likely audiences, and verify commercial ideas with public evidence.",
+    "displayName": "Commerce Research",
+    "shortDescription": "Public-evidence research workflows for product and commerce decisions.",
+    "longDescription": "A compact Codex skill pack for product and commerce research: mine bad reviews, compare competitors, portray likely audiences, and verify commercial ideas with public evidence.",
     "developerName": "xolarvill",
     "category": "Productivity",
     "capabilities": [
       "Research",
       "Write"
     ],
-    "websiteURL": "https://github.com/xolarvill/internet-business-skills",
+    "websiteURL": "https://github.com/xolarvill/commerce-research",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
     "defaultPrompt": [
